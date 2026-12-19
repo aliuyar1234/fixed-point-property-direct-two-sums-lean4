@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{RGB}{19,67,103}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+  pdftitle={The fixed point property can fail in a direct 2-sum},pdfauthor={Ali Uyar}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sn}[1]{\lVert #1\rVert_\infty}
+\newcommand{\N}{\mathbb N}
+
+\title{\textbf{The fixed point property can fail\\ in a direct 2-sum}}
+\author{Ali Uyar\\
+\small Independent Researcher, Austria\\
+\small \href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+\quad $\cdot$ \quad \href{https://aliuyar.dev/math/fixed-point-property-direct-two-sums/}{aliuyar.dev}}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+There is a real Banach space $X$ with the fixed point property such that
+$X\oplus_2 X$ fails it. In fact, $X\oplus_2 Y$ fails the property for
+every infinite-dimensional real Banach space $Y$.
+We use Barroso's renorming of $c_0$. On a sparse set of coordinates a
+weighted supremum norm controls the excess of the squared norm over
+the squared supremum norm.
+A second component decreases fast enough under the right shift to offset
+this excess. The resulting affine self-map of a bounded closed convex set
+strictly decreases every nonzero distance and has no fixed point.
+\end{abstract}
+
+\noindent\small\textbf{MSC 2020.} 47H10, 47H09, 46B45. \quad
+\textbf{Keywords.} Nonexpansive map, direct sum, renorming.\par
+\noindent\textbf{Preprint and Lean sources.} \href{https://doi.org/10.5281/zenodo.25418348}{doi:\nolinkurl{10.5281/zenodo.25418348}} \quad $\cdot$ \quad \href{https://github.com/aliuyar1234/fixed-point-property-direct-two-sums-lean4}{Lean sources and verification}.\par
+\noindent\textbf{Status.} Lean 4 checks Theorem~\ref{thm} and the factor FPP theorem using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Independent human peer review is pending.\par\normalsize
+
+\section{The question and the factor}
+
+All spaces are real. A Banach space has the fixed point property (FPP) if
+every nonexpansive self-map of every nonempty bounded norm-closed convex
+subset has a fixed point. Dom\'inguez Benavides, Jap\'on and Lin
+\cite[p.~19]{DJL} ask whether the FPP passes to direct 2-sums, where
+$\|(u,v)\|^2=\|u\|^2+\|v\|^2$.
+
+\begin{theorem}\label{thm}
+There is an equivalent norm $N$ on $c_0$ such that $X=(c_0,N)$ has the
+FPP but $X\oplus_2 X$ does not. More generally, $X\oplus_2 Y$ fails the
+FPP for every infinite-dimensional Banach space $Y$.
+\end{theorem}
+
+We use the \emph{specific norm} in Barroso's proof of Theorem~1.1
+\cite[(2.3)--(2.7) and p.~18]{B}, with $\eta=1/50$ and all indices
+starting at zero. List the finitely supported rational elements of the
+unit ball of $\ell_1$ as $(g_k)$, each recurring arbitrarily late. Set
+$d_k=2^{-(k+1)^2}$ and enumerate the functionals
+\[
+ (1-d_k^2)e_m^*+\tau d_k g_k\qquad (m,k\in\N,\ \tau=\pm1)
+\]
+as $(h_j)$. Each has finite support and $\|h_j\|_1\le 2$. Put
+\begin{equation}\label{N}
+ b_j=\frac{2^{-j}}{100},\qquad
+ p_j(z)=(1-b_j/2)\sn{z}+b_j|h_j(z)|,\qquad N(z)=\sup_{j\ge0}p_j(z).
+\end{equation}
+Each $p_j$ is a norm and $\sn{z}\le N(z)\le1.02\sn{z}$, using $b_j\to0$
+for the lower bound. Hence $N$ is an equivalent norm and $X$ is complete.
+Barroso proves that $X$ has the FPP. Appendix~\ref{app} gives the argument
+for this instance as formalized here. The proof for the sum needs the
+form of \eqref{N}; the equivalence constants alone do not suffice.
+
+\section{A sparse copy and a graph}
+
+On the usual $c_0$ write $Wx=(2^{-i}x_i)_{i\ge0}$ and
+$Sx=(0,x_0,x_1,\ldots)$. Thus $\sn{Wx}\le\sn{x}$, $S$ preserves the
+supremum norm, and $WS=SW/2$.
+
+\begin{lemma}\label{lem}
+There is a linear supremum-norm isometry $J:c_0\to c_0$ such that
+\begin{equation}\label{bound}
+ \sn{x}^2\le N(Jx)^2\le\sn{x}^2+\frac{2}{25}\sn{Wx}^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Recursively choose strictly increasing $n_i$ outside the finite union
+$\bigcup_{j<2i}\operatorname{supp}h_j$. Put $x_i$ in coordinate $n_i$ of
+$Jx$ and zero elsewhere. If $h_j$ sees coordinate $n_i$, then $2i\le j$,
+so $|x_i|\le 2^{j/2}\sn{Wx}$. Hence
+\[
+ |h_j(Jx)|^2\le 4\cdot 2^j\sn{Wx}^2.
+\]
+Apply convexity of the square to $\sn{x}$ and $2|h_j(Jx)|$ with weights
+$1-b_j/2$ and $b_j/2$. This gives
+\[
+ p_j(Jx)^2\le (1-b_j/2)\sn{x}^2+2b_j|h_j(Jx)|^2
+ \le \sn{x}^2+\frac{2}{25}\sn{Wx}^2.
+\]
+Taking the supremum proves the upper bound. The lower one follows from
+$N\ge\sn{\cdot}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm} for equal summands]
+Define $Ax=(Jx,JWx)\in X\oplus_2 X$. Apply \eqref{bound} to $x$ and
+$Wx$, using $\sn{W^2x}\le\sn{Wx}$, to obtain
+\begin{equation}\label{graph}
+ \sn{x}^2+\sn{Wx}^2\le\|Ax\|^2\le\sn{x}^2+\frac{29}{25}\sn{Wx}^2.
+\end{equation}
+Consequently for every $x\ne0$,
+\begin{equation}\label{shift}
+ \|ASx\|^2\le\sn{x}^2+\frac{29}{100}\sn{Wx}^2<\|Ax\|^2,
+\end{equation}
+since $W$ is injective. Let $B=\{x\in c_0:\sn{x}\le1\}$, $C=A(B)$ and
+\[
+ T(Ax)=A(e_0+Sx)\qquad (x\in B).
+\]
+By \eqref{graph}, $A$ is bounded linear and bounded below, so $C$ is
+nonempty, bounded and convex. It is closed: if $Ax_m$ converges with
+$x_m\in B$, then $x_m$ is Cauchy in the supremum norm, hence converges in
+$B$, and $A$ maps the limit to the prescribed limit. As $A$ is linear
+and injective and $e_0+Sx\in B$, $T$ is a well-defined affine self-map
+of $C$. Applying \eqref{shift} to $x-y$
+shows that $T$ strictly decreases distances between distinct points.
+A fixed point would force $x=e_0+Sx$, hence $x_i=1$ for every $i$,
+contrary to $x\in c_0$. There is no uniform contraction factor:
+\eqref{graph} gives $\|AS e_i\|/\|A e_i\|\to1$.
+\end{proof}
+
+The graph domain is not weakly compact: the points
+$A(\sum_{i=0}^m e_i)$ would otherwise have a weakly convergent subnet
+in $C$, whose first component would equal one in every coordinate $n_i$.
+The example makes no assertion about the weak FPP. The fixed-point-free
+shift on a $c_0$-sequence is classical (see \cite[pp.~1--2]{B}); the
+estimate \eqref{bound} and the second component make it nonexpansive here.
+
+\section{An arbitrary infinite-dimensional partner}
+
+\begin{proof}[Proof of the remaining assertion of Theorem~\ref{thm}]
+Choose unit vectors $v_i\in Y$ and norm-one functionals $\phi_i\in Y^*$
+with $\phi_i(v_i)=1$ and $\phi_i(v_j)=0$ for $j>i$. At each step the
+intersection of the preceding kernels has finite codimension, so it
+contains a unit vector. Take a norming functional by Hahn--Banach.
+We do not require a basis or any condition on $\phi_i(v_j)$ for $j<i$.
+
+Set $a_i=2^{-i(i+1)}$ and $Hx=\sum_{i\ge0}a_i x_i v_i$. Since
+$a_i\le4^{-i}$, this defines a bounded linear map with
+$\|Hx\|\le(4/3)\sn{x}$. For $t_i=\sum_{j\ge i}a_jx_jv_j$ we have
+\[
+ a_i|x_i|=|\phi_i(t_i)|\le\|t_i\|,\qquad
+ \|t_{i+1}\|\le\|t_i\|+a_i|x_i|\le2\|t_i\|.
+\]
+Hence $a_i|x_i|\le 2^i\|Hx\|$. Let $P$ put $x_i$ in position $i(i+2)$
+and zero elsewhere. Then $\sn{Px}=\sn{x}$ and
+\[
+ \sn{WPx}=\sup_i 2^{-i}a_i|x_i|\le\|Hx\|,\qquad
+ \|HSx\|\le\sum_{i\ge0}a_{i+1}|x_i|
+ \le\sum_{i\ge0}2^{-i-2}\|Hx\|=\tfrac12\|Hx\|,
+\]
+where $a_{i+1}/a_i=2^{-2i-2}$. In particular $H$ is injective.
+
+Define $Gx=(JPx,Hx)\in X\oplus_2Y$. Lemma~\ref{lem} gives
+\[
+ \sn{x}^2+\|Hx\|^2\le\|Gx\|^2\le\sn{x}^2+\tfrac{27}{25}\|Hx\|^2.
+\]
+For $x\ne0$, $\|GSx\|^2\le\sn{x}^2+(27/100)\|Hx\|^2<\|Gx\|^2$.
+As before, $G(B)$ is closed, bounded and convex, and $Gx\mapsto G(e_0+Sx)$
+is a fixed-point-free nonexpansive self-map.
+\end{proof}
+
+In particular one may take $Y=\ell_2$, which has the FPP by Browder's
+theorem \cite{Br}. The positive result in \cite[Theorem~5.5]{DJL} concerns
+a particular renorming of $\ell_1$ paired with $\ell_2$.
+
+\paragraph{Formal verification.}
+Lean 4.37.0 with Mathlib checks Theorem~\ref{thm} end to end. In the
+namespace \texttt{DirectTwo}, the proof of \texttt{Factor.factor\_fpp}
+supplies the positive assertion for both \texttt{counterexample} and
+\texttt{every\_infinite\_partner}. The statement
+\texttt{negative\_answer} in \texttt{Audit.lean} expands the domain,
+map and distance conditions, including the square root. Its only axioms
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The remarks about weak compactness and Browder's theorem are separate
+from the formal claims.
+
+\paragraph{Provenance.}
+An AI coding agent operated by Ali Uyar assisted with mathematical
+development, Lean formalization and exposition. The factor proof adapts
+Barroso's argument \cite[\S\S2--7]{B} directly from the paper, independently
+of the Lean project mentioned in \cite[\S8]{B}. Human review is pending.
+
+\clearpage
+\appendix
+\input{factor}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{B} C.~S.~Barroso, \emph{A renorming of $c_0$ with the fixed point
+property}, \href{https://arxiv.org/pdf/2612.25339v1}{arXiv:2612.25339v1} (2026).
+\bibitem{Br} F.~E.~Browder, \emph{Nonexpansive nonlinear operators in a
+Banach space}, Proc. Natl. Acad. Sci. USA \textbf{54} (1965), 1041--1044.
+\doi{10.1073/pnas.54.4.1041}.
+\bibitem{DJL} T.~Dom\'inguez Benavides, M.~Jap\'on and P.~K.~Lin,
+\emph{Projection schemes and the fixed point property in nonreflexive
+Banach spaces}, \href{https://arxiv.org/pdf/2610.10928v1\#page=19}{arXiv:2610.10928v1} (2026).
+\end{thebibliography}
+\end{document}

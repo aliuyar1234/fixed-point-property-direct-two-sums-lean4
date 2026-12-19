@@ -1,0 +1,263 @@
+\section{Why the factor has the FPP}\label{app}
+
+We give the proof for \eqref{N}, following Barroso \cite[\S\S2--7]{B}.
+This appendix is independent of the graph construction. Let $C\subset c_0$
+be nonempty, bounded, norm closed and convex, and let $T:C\to C$ be
+$N$-nonexpansive. Write $K$ for its coordinatewise closure. For some
+$R>0$ we have $K\subset[-R,R]^{\N}$, so $K$ is compact in the product
+topology and convex. We extend $T$ to $K$, find a fixed point there, and
+show why a fixed point outside $c_0$ forces $T$ to be the identity.
+All compactness and all vector limits below are coordinatewise unless
+a norm is specified.
+
+\subsection{Limits and centers}
+
+Use \eqref{N} also on $\ell_\infty$. Both signs in the definition of $h_j$
+give a second norm
+\[
+ L(u)=\sup_j|h_j(u)|=\sup_k\big((1-d_k^2)\sn{u}+d_k|g_k(u)|\big),
+ \qquad \sn{u}\le L(u)\le 2\sn{u}.
+\]
+Closed balls for both norms are closed in the product topology: replace the
+supremum norm in each defining inequality by all $|u_i|$ in turn.
+For $Q=N,L$ and $a\ge0$, write $Q_a(u)$ for the expression obtained by
+replacing $\sn{u}$ by $a$ in \eqref{N} or in the supremum over $k$ above.
+Thus $Q_a(u)\ge a$ and
+\begin{equation}\label{half}
+ N_a(u)=a\quad\Longleftrightarrow\quad L(u)\le a/2.
+\end{equation}
+For bounded nets $u_\nu\to u$ we use
+\begin{equation}\label{limits}
+ \begin{aligned}
+ \limsup_\nu\sn{u_\nu}\le a&\ \Longrightarrow\ \limsup_\nu Q(u_\nu)\le Q_a(u),\\
+ \liminf_\nu\sn{u_\nu}\ge a&\ \Longrightarrow\ \liminf_\nu Q(u_\nu)\ge Q_a(u).
+ \end{aligned}
+\end{equation}
+For the upper estimate, the weighted functional terms beyond a finite
+initial segment are uniformly small, and the remaining functionals are
+continuous. For the lower one, take each test separately and then the
+supremum. The same arguments apply along filters.
+
+\paragraph{Fixed points on $K$.}
+Let $F:K\to K$ be $N$-nonexpansive. By compactness and Zorn's lemma there
+is a minimal nonempty compact convex $F$-invariant subset $A$ of $K$:
+intersect any descending chain. Suppose its $N$-diameter is $D>0$.
+For each $w\in A$ we find $v\in A$ such that $N(x-v)$ is uniformly less
+than $D$ in a relative neighborhood of $w$ in $A$.
+
+If $L(w-y)\le D/2$ for all $y\in A$, take $v=w$ since
+$N(w-y)\le 1.02D/2$. Otherwise choose $y\in A$, $j$ and $c$ with
+$|h_j(w-y)|>c>D/2$. For $x$ near $w$ this strict lower bound $c$
+persists, so $p_j(x-y)\le D$ implies
+\[
+ \sn{x-y}\le d:=\frac{D-b_jc}{1-b_j/2}<D.
+\]
+Set $v=(7w+y)/8$ and $a=(7D+d)/8$. Then $\sn{x-v}\le a<D$ there,
+and $L(w-v)\le D/4\le a/2$. By \eqref{limits} and \eqref{half},
+$\limsup_{x\to w,\,x\in A}N(x-v)\le a$. This gives the desired neighborhood.
+
+Average the centers of a finite subcover. At every $x\in A$ at least
+one distance has a uniform strict improvement and the others are at most
+$D$. Thus for some $q<D$ the set $A_0$ of points of $A$ within $N$-distance
+$q$ of all of $A$ is nonempty. It is compact, convex and proper.
+For $v\in A_0$, $A\cap\overline B_N(Fv,q)$ contains $F(A)$, so it is
+invariant and by minimality equals $A$. Thus $Fv\in A_0$, a contradiction
+to minimality. Hence $D=0$ and $F$ has a fixed point.
+
+\subsection{An extension by ordered cuts}
+
+An extension must control the images of points whose tails have been
+modified. We describe the averaging device of \cite[\S4]{B} in terms of
+finitely supported masks $m:\N\to[0,1]$. Products of sequences are
+coordinatewise. Fix a free ultrafilter $\mathcal V$ on $\N$.
+At a level $0<r\le1$ say that $m$ has cut $k$ if
+\[
+ \{i:m_i\ge r\}=\{0,\ldots,k-1\}.
+\]
+Choose an ultrafilter $\mathcal U$ on masks with the following property.
+For each finite list $1\ge r_1>\cdots>r_p>0$, the cuts exist on a
+$\mathcal U$-large set and have the iterated law $\mathcal V^{\otimes p}$.
+That is, suppose $(k_1,\ldots,k_p)\in E$ for $\mathcal V$-many $k_1$,
+then $\mathcal V$-many $k_2$, and so on, in that order. We require the
+masks whose cuts belong to $E$ to form a $\mathcal U$-large set.
+These requirements have the finite
+intersection property. Merge any finite collection of lists in decreasing
+order. Deleting unused positions projects the iterated law to the one
+on the shorter list. The merged law gives increasing cut positions, and
+one realizes them by the mask taking value $r_j$ on $[k_{j-1},k_j)$,
+with $k_0=0$, and zero after the final cut. In particular, for any fixed
+finite prefix, $\mathcal U$-many masks equal one throughout that prefix.
+
+\paragraph{Combining two masks.}
+For $0<c<1$, $E\in\mathcal U$ and $\delta>0$, for $\mathcal U$-many $a$
+and then $\mathcal U$-many $b$ there is $m\in E$ with
+\begin{equation}\label{blend}
+ \sn{(1-c)a+cb-m}<\delta.
+\end{equation}
+Indeed, $b$ equals one on the support of $a$ in this order of limits.
+The cuts of $(1-c)a+cb$ at levels $r>c$ are those of $a$ at
+$(r-c)/(1-c)$, and those at levels $r\le c$ are those of $b$ at $r/c$.
+The two blocks thus have exactly the required joint law in decreasing
+order. Take the grid $1,(n-1)/n,\ldots,1/n$ with $1/n<\delta$.
+The tuples realized by masks in $E$ are large for the grid law, since
+otherwise the complementary tuples would be required on a
+$\mathcal U$-large set disjoint from $E$. Masks with matching grid cuts
+differ by at most $1/n$ in every coordinate. This proves \eqref{blend}
+without interchanging the two limits.
+
+\paragraph{Returning masked points to $C$.}
+For every $x\in K$ choose $c_m(x)\in C$ so that
+\begin{equation}\label{lift}
+ \lim_{m\to\mathcal U}\sn{c_m(x)-mx}=0.
+\end{equation}
+Here is the justification. For a grid of size $n$ with successive cuts
+$k_1,\ldots,k_n$, choose $z_j\in C$ within $\varepsilon$ of $x$ on
+$[0,k_j)$. The next cut can be required to be so large that
+$|(z_j)_i|\le\varepsilon$ for all $i\ge k_{j+1}$, since $z_j\in c_0$
+and the cuts are taken in order. Thus the following estimate holds on
+a large set of cut tuples. For $k_j\le i<k_{j+1}$ (put $k_{n+1}=\infty$),
+the terms before $j$ are small, those after $j$ approximate $x_i$, and
+$0\le nm_i-(n-j)<1$. Only term $j$ can cost as much as $2R$. Before the
+first cut all terms approximate $x_i=m_ix_i$. Consequently
+\[
+ \Big\|n^{-1}\sum_{j=1}^n z_j-mx\Big\|_\infty\le\varepsilon+2R/n.
+\]
+The average belongs to $C$, so the supremum-norm distance from $mx$ to $C$
+tends to zero. Take a point within twice that distance, using $mx$ itself
+if the distance is zero, since $mx\in c_0$ and $C$ is norm closed.
+
+Define $Fx=\lim_{m\to\mathcal U}T c_m(x)\in K$ by compactness.
+For $x\in K\cap c_0$ we have $mx\to x$ uniformly, so $K\cap c_0=C$
+and $F|_C=T$. In general $c_m(x)-c_m(y)\to x-y$ coordinatewise, with
+supremum norm at most $\sn{x-y}+o(1)$. By \eqref{limits}, nonexpansiveness
+of $T$ and lower semicontinuity of $N$, $N(Fx-Fy)\le N(x-y)$.
+
+\paragraph{The needed continuity along masks.}
+For $x,y_a\in K$ and $0<c<1$ we claim
+\begin{equation}\label{comp}
+ \sn{y_a-((1-c)a+c\mathbf 1)x}\to0
+ \quad\Longrightarrow\quad Fy_a\to Fx\quad(a\to\mathcal U).
+\end{equation}
+Fix a coordinate $i$ and $\varepsilon>0$. Take $E\in\mathcal U$ where
+both $\sn{c_m(x)-mx}$ and $|(T c_m(x)-Fx)_i|$ are below $\varepsilon$.
+Use \eqref{blend} with $\delta=\varepsilon/(R+1)$. For $\mathcal U$-many
+$a$ and then $\mathcal U$-many $b$, $b$ is one on the support of $a$,
+and \eqref{lift} and the hypothesis give
+\[
+ \sn{c_b(y_a)-((1-c)a+cb)x}\le 2\varepsilon.
+\]
+For the matching $m\in E$ we get $\sn{c_b(y_a)-c_m(x)}\le4\varepsilon$.
+Thus $|(T c_b(y_a)-Fx)_i|\le(4\cdot1.02+1)\varepsilon$. Take the limit
+in $b$ first to obtain the claim. No general coordinatewise continuity of
+$T$ or $F$ is assumed.
+
+\subsection{Two comparisons at an exterior fixed point}
+
+There is a fixed point $z\in K$ of $F$ by the center argument. If
+$z\in c_0$ we are done. Otherwise set $r=\limsup_i|z_i|>0$ and, for
+$0\le\lambda\le1$, put
+\[
+ K_\lambda=\{\rho z+(1-\rho)u:\lambda\le\rho\le1,\ u\in C\}.
+\]
+These sets are convex by regrouping the coefficients of points of $C$.
+For $x=\rho z+(1-\rho)u$ and $0<t<\rho$ put
+\[
+ x_m^t=x-(\rho-t)(z-c_m(z))\in K_t.
+\]
+Since $x-\rho z\in c_0$, \eqref{lift} gives, up to a supremum-norm $o(1)$,
+\[
+ x_m^t=mx+(1-m)tz+o(1)=\big((1-t/\rho)m+(t/\rho)\mathbf1\big)x+o(1).
+\]
+In particular $x_m^t\to x$ and $F x_m^t\to Fx$ by \eqref{comp}. For
+differences the first formula gives
+\begin{equation}\label{upper}
+ \limsup_{m\to\mathcal U}\sn{x_m^t-y_m^s}
+ \le\max\{\sn{x-y},|t-s|r\}.
+\end{equation}
+Indeed $m$ equals one on any fixed initial segment eventually and the
+remaining $|z_i|$ are at most $r+\varepsilon$ for a long enough segment.
+The same estimate admits $z_m^1=z$ and $z_m^0=c_m(z)$ as endpoints.
+
+If $s\le t$, $\sn{x-z}\le(1-t)r/4$ and $\sn{y-z}\le sr/4$, then
+\begin{equation}\label{gap}
+ \liminf_{m\to\mathcal U}\sn{F x_m^t-F y_m^s}\ge(t-s)r.
+\end{equation}
+In fact, \eqref{upper}, $L\le2\sn{\cdot}$, \eqref{half} and \eqref{limits}
+bound the upper limits of $N(x_m^t-z)$ and $N(y_m^s-c_m(z))$ by
+$(1-t)r$ and $sr$, respectively. Since $F c_m(z)\in C\subset c_0$,
+\[
+ r\le\sn{z-F c_m(z)}\le N(x_m^t-z)+\sn{F x_m^t-F y_m^s}+N(y_m^s-c_m(z)),
+\]
+using $Fz=z$ and nonexpansiveness. This proves \eqref{gap}.
+
+\paragraph{First comparison.}
+Suppose $x,y\in K_{2/3}$ are within supremum distance $3r/32$ of $z$
+and $a=L(x-y)\le r/16$. Use $s=1/2$, $t=1/2+2a/r\le5/8$.
+Then \eqref{gap} applies, with lower bound $2a$. By \eqref{upper} and
+\eqref{limits} the upper limit of $N(x_m^t-y_m^s)$ is at most
+$N_{2a}(x-y)=2a$. Nonexpansiveness and the lower estimate in
+\eqref{limits} yield $N_{2a}(Fx-Fy)\le2a$. By \eqref{half},
+\begin{equation}\label{recover}
+ L(Fx-Fy)\le L(x-y).
+\end{equation}
+
+\paragraph{Second comparison.}
+On the convex set $D=K_{1-1/512}\cap\{x:\sn{x-z}\le r/256\}$ we have,
+for $d=r/64$,
+\begin{equation}\label{compare}
+ L_d(Fx-Fy)\le L_d(x-y)\qquad(x,y\in D).
+\end{equation}
+Take $t=31/32$ and $s=61/64$. Now \eqref{gap} gives the lower bound $d$.
+The points $x_m^t,y_m^s$ belong to $K_{2/3}$. By \eqref{upper}, the upper
+limits of their supremum distances from $z$ are at most $r/32$ and
+$3r/64$, respectively. Their mutual supremum distance has upper limit
+at most $d$, so their $L$-distance has upper limit at most $2d<r/16$.
+Thus \eqref{recover} applies to them eventually. Use \eqref{limits} for
+$L$ with lower bound $d$ on the output supremum norms of differences
+and upper bound $d$ on the input ones to get \eqref{compare}.
+
+\subsection{Chords and the return to the domain}
+
+Fix $x,y\in D$ and $u=x-y$. Subdivide their segment into
+$M=2^{k(k+1)}$ equal parts. For the difference $v$ of the images of
+the endpoints of any one part, \eqref{compare} gives
+\[
+ (1-d_k^2)d+d_k|g_k(v)|\le L_d(u/M)
+ =d+\frac1M\sup_j d_j\big(|g_j(u)|-M d_j d\big).
+\]
+For $j<k$, $M d_j\ge2^k$, so the corresponding terms in the supremum
+are nonpositive for large $k$. For $j>k$, $d_j\le2^{-k}d_k$. Since
+$\|g_j\|_1\le1$ and $M d_k=2^{-k-1}$, summing over the parts yields
+\[
+ |g_k(Fx-Fy)|\le |g_k(u)|+2^{-k}(\sn{u}+d)
+ \qquad\text{for all sufficiently large }k.
+\]
+For any $i,j$ and rational $q$, $(e_j^*-q e_i^*)/(1+|q|)$ occurs as
+$g_k$ arbitrarily late. Passing to the limit and then using density in
+$q$ shows that for $w=Fx-Fy$,
+\[
+ |w_j-qw_i|\le |u_j-qu_i|\qquad(q\in\mathbb R).
+\]
+If $u_i\ne0$, take $q=u_j/u_i$ and also $q=0$. We obtain
+\begin{equation}\label{scalar}
+ Fx-Fy=\mu(x-y)\quad\text{for some }|\mu|\le1,
+\end{equation}
+which also holds if $x=y$.
+
+Now take any $u\in C$ and $0<t\le1/512$ with $t\sn{u-z}\le r/256$.
+Then $x=(1-t)z+tu\in D$ and $Fx=z+\mu t(u-z)$ by \eqref{scalar}.
+For $0<\varepsilon\le r$ take $w=c_m(z)\in C$ with
+$N(z-w)\le r+\varepsilon$; this is possible by \eqref{upper} at the
+two endpoints and \eqref{limits}, since $N_r(0)=r$. Then
+$y=(1-t)z+tw\in D$. By \eqref{scalar}, $Fy-Fx\in c_0$, since
+$y-x=t(w-u)\in c_0$. Also $Fw\in c_0$, so
+\[
+ (1-\mu t)r\le\sn{Fy-Fw}\le N(y-w)\le(1-t)(r+\varepsilon).
+\]
+Letting $\varepsilon\downarrow0$ gives $\mu=1$. Thus $x$ is fixed.
+
+Repeat this argument with the same $t$ at the successive points
+$z_n=u+(1-t)^n(z-u)$, starting with $z_0=z$. The tail height and the
+distance to $u$ both scale by $(1-t)^n$, so the step remains admissible
+and each $z_n$ is fixed. As $z_n\to u$ in norm, $Tu=Fu=u$. This proves
+the FPP of $X$.

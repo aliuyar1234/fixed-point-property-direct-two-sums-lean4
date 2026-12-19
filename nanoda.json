@@ -1,0 +1,12 @@
+{
+  "use_stdin": true,
+  "num_threads": 2,
+  "stack_size_bytes": 134217728,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_to_stdout": true,
+  "pp_declars": ["negative_answer", "DirectTwo.every_infinite_partner"],
+  "print_success_message": true
+}
